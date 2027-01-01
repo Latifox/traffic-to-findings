@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Traffic to Findings</title>
+<meta name="description" content="Drop in the HTTP traffic from a web pentest. Get draft findings, each tied to the requests that prove it, and a report that flags any claim the traffic does not back.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23072a33' d='M0 0h16v16H0z'/%3E%3Cpath fill='%2364b8c2' d='M2 9h2v5H2zM5 6h2v8H5zM12 8h2v6h-2z'/%3E%3Cpath fill='%23ffc83d' d='M8 2h3v12H8z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#bench">Skip to the findings</a>
+<header>
+  <p class="name">Traffic to Findings</p>
+  <label class="open">Open a HAR file<input type="file" id="file" accept=".har,.json,.txt"></label>
+</header>
+<main>
+  <section class="top" aria-labelledby="headline">
+    <h1 id="headline" aria-live="polite"></h1>
+    <p>Web pentest traffic in, draft findings out. Each finding points to the requests that prove it. This example is an invented shop. <span id="error" class="error" role="alert"></span></p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Captured requests in order"><ol id="wire"></ol></div>
+    <p class="key">Answers rise above the line and requests hang below it. Longer bars hold more text. Lit ones belong to the selected finding.</p>
+  </section>
+
+  <section id="bench" tabindex="-1" aria-label="Findings">
+    <ul id="findings"></ul>
+    <article id="detail" aria-live="polite"></article>
+  </section>
+
+  <section class="report" aria-labelledby="h-report">
+    <h2 id="h-report">A report that checks itself</h2>
+    <p>Edit the draft. Every request, status code, quote, host and score is compared with the traffic as you type. Try changing a <code>200</code> to a <code>500</code>.</p>
+    <div class="pair">
+      <div><label for="text">Report</label><textarea id="text" spellcheck="false" autocomplete="off"></textarea><div class="row"><button type="button" id="save">Download report</button><button type="button" id="redraft" class="quiet">Draft it again</button></div></div>
+      <div><p id="tally" role="status"></p><div id="claims"></div></div>
+    </div>
+  </section>
+
+  <section class="limits" aria-labelledby="h-limits">
+    <h2 id="h-limits">What a person still has to do</h2>
+    <ul>
+      <li>The <span id="count"></span> checks only read what was captured. They send nothing, and they cannot see what nobody tried.</li>
+      <li>“Needs a test” means that the traffic fits the weakness but does not prove it. The severity assumes that it is confirmed.</li>
+      <li>“Backed by traffic” means that the text is in the capture. It does not prove the vulnerability.</li>
+      <li>Claims in ordinary sentences are not checked. In my own test set, the checker flagged all 32 false claims about requests, codes or scores, and none of the 12 written as plain prose.</li>
+      <li>Passwords, tokens and cookies are hidden by pattern. Read the report before you share it.</li>
+    </ul>
+  </section>
+</main>
+<footer><p>Your files stay in this page, which cannot make network requests. Only test systems you have permission to test. <a href="https://github.com/Latifox/traffic-to-findings">Source code</a></p></footer>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>
